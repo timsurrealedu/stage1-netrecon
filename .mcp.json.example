@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "netrecon-mcp": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/stage1-netrecon",
+        "netrecon-mcp"
+      ]
+    }
+  }
+}

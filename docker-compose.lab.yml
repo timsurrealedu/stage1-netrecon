@@ -1,0 +1,33 @@
+services:
+  lab-target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: ["python", "/app/lab/mock_services.py"]
+    user: "0:0"
+    networks:
+      lab_net:
+        ipv4_address: 172.28.0.10
+
+  netrecon-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - lab-target
+    stdin_open: true
+    volumes:
+      - ./config/scope.yaml:/app/config/scope.yaml:ro
+      - ./artifacts:/app/artifacts
+    networks:
+      lab_net:
+        ipv4_address: 172.28.0.20
+
+networks:
+  lab_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+          gateway: 172.28.0.1

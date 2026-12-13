@@ -1,0 +1,19 @@
+engagement_id: "lab-netrecon-001"
+allowed_cidrs:
+  - "192.168.75.0/24"
+  - "172.28.0.0/24"
+allowed_ips: []
+allowed_domains:
+  - "lab.local"
+  - "target.lab.local"
+excluded_ips:
+  - "192.168.75.1"
+  - "172.28.0.1"
+allow_public_ips: false
+rate_limit_rpm: 60
+max_concurrent_jobs: 3
+host_zones:
+  "192.168.75.10": "DMZ"
+  "172.28.0.10": "DMZ"
+  "192.168.75.0/24": "Internal"
+  "172.28.0.0/24": "DMZ"
